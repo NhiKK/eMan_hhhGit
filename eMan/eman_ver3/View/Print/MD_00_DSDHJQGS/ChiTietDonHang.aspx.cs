@@ -38,49 +38,11 @@ public partial class PrintControllers_MD_00_DSDHJQGS_ChiTietDonHang : System.Web
 		EntityContext db = new EntityContext();
 		string c_danhsachdathang_id = Request.QueryString["id"];
 		
- 		string trangthai = db.c_danhsachdathang.Where(s => s.c_danhsachdathang_id == c_danhsachdathang_id).Select(s => s.trangthai).FirstOrDefault();
+ 		string trangthai = db.c_danhsachdathang.Where(s => s.c_danhsachdathang_id == c_danhsachdathang_id).Select(s => s.md_trangthai_id).FirstOrDefault();
 		
 		string sql = "";
-		
-		if(trangthai == "DAGUI")
-		{
-			sql = String.Format(@"
-							SELECT dsdh.sochungtu as dhtc,
-									N'Số: ' + dsdh.so_po as so,
-									dsdh.ngaylap as ngay_pi,
-								    dsdh.hangiaohang_po as ship_time,
-								    dsdh.ngayhoanthanh as ngayhoanthanh,
-								    dtkd.ten_dtkd as dtkd,
-									sp.ma_sanpham as ma,
-								    ddsdh.md_sanpham_id as ma_anco,
-								    ddsdh.ma_sanpham_khach2 as ma_khach,
-								    sp.mota_tiengviet as mota,
-								    dvt.ten_dvt as dvt,
-								    ddsdh.sl_dathang as soluong,
-								    (cast(ddsdh.sl_inner AS nvarchar) + ' ' + ddsdh.dvt_inner) AS dginner,
-								    (cast(ddsdh.sl_outer AS nvarchar) + ' ' + ddsdh.dvt_outer) AS dgouter,
-								    (case
-										when ddsdh.sl_outer <= 0 then 0
-										else ROUND((ddsdh.sl_dathang / ddsdh.sl_outer), 1)
-								   end) as sl_kien,
-								   sp.trongluong as trong_luong,
-								   sp.trongluong * ddsdh.sl_dathang as net,
-								   N'' as gross,
-								   dsdh.mota as phukien,
-								   dsdh.diachigiaohang as diadiemgiaohang,
-								   dsdh.huongdanlamhang AS hdlh,
-								   dsdh.huongdanlamhangchung AS hdlhchung
-							FROM c_danhsachdathang dsdh WITH (nolock)
-							LEFT JOIN md_doitackinhdoanh dtkd WITH (nolock) ON dtkd.ma_dtkd = dsdh.khachhang
-							LEFT JOIN c_dongdsdh ddsdh WITH (nolock) ON dsdh.c_danhsachdathang_id = ddsdh.c_danhsachdathang_id
-							LEFT JOIN md_sanpham sp WITH (nolock) ON sp.ma_sanpham = ddsdh.md_sanpham_id 
-
-							--LEFT JOIN md_sanpham sp WITH (nolock) ON sp.md_sanpham_id = ddsdh.md_sanpham_id and sp.anco_check = '1'
-							LEFT JOIN md_donvitinhsanpham dvt WITH (nolock) ON sp.md_donvitinhsanpham_id = dvt.md_donvitinhsanpham_id
-							where 1=1
-								AND dsdh.c_danhsachdathang_id = N'{0}' ORDER BY sp.ma_sanpham asc", c_danhsachdathang_id);
-		}
-		else if(trangthai != "SOANTHAO" & trangthai != "DAGUI")
+  
+		if(trangthai != "SOANTHAO")
 		{
 			sql = String.Format(@"
 							SELECT dsdh.sochungtu as dhtc,
@@ -107,11 +69,53 @@ public partial class PrintControllers_MD_00_DSDHJQGS_ChiTietDonHang : System.Web
 								   dsdh.mota as phukien,
 								   dsdh.diachigiaohang as diadiemgiaohang,
 								   dsdh.huongdanlamhang AS hdlh,
-								   dsdh.huongdanlamhangchung AS hdlhchung
+								   dsdh.huongdanlamhangchung AS hdlhchung,
+								   dsdh.nguoi_dathang as nvlap,
+								   dsdh.nguoi_phutrach as nvkehoach
 							FROM c_danhsachdathang dsdh WITH (nolock)
 							LEFT JOIN md_doitackinhdoanh dtkd WITH (nolock) ON dtkd.ma_dtkd = dsdh.khachhang
 							LEFT JOIN c_dongdsdh ddsdh WITH (nolock) ON dsdh.c_danhsachdathang_id = ddsdh.c_danhsachdathang_id
 							LEFT JOIN md_sanpham sp WITH (nolock) ON sp.md_sanpham_id = ddsdh.md_sanpham_id
+
+																												
+							LEFT JOIN md_donvitinhsanpham dvt WITH (nolock) ON sp.md_donvitinhsanpham_id = dvt.md_donvitinhsanpham_id
+							where 1=1
+								AND dsdh.c_danhsachdathang_id = N'{0}' ORDER BY sp.ma_sanpham asc", c_danhsachdathang_id);
+		}
+		else
+		{
+			sql = String.Format(@"
+							SELECT dsdh.sochungtu as dhtc,
+									N'Số: ' + dsdh.so_po as so,
+									dsdh.ngaylap as ngay_pi,
+								   dsdh.hangiaohang_po as ship_time,
+								   dsdh.ngayhoanthanh as ngayhoanthanh,
+								   dtkd.ten_dtkd as dtkd,
+								   ddsdh.md_sanpham_id as ma_anco,
+									  
+								   ddsdh.ma_sanpham_khach2 as ma_khach,
+								   sp.mota_tiengviet as mota,
+								   dvt.ten_dvt as dvt,
+								   ddsdh.sl_dathang as soluong,
+								   (cast(ddsdh.sl_inner AS nvarchar) + ' ' + ddsdh.dvt_inner) AS dginner,
+								   (cast(ddsdh.sl_outer AS nvarchar) + ' ' + ddsdh.dvt_outer) AS dgouter,
+								   (case
+										when ddsdh.sl_outer <= 0 then 0
+										else ROUND((ddsdh.sl_dathang / ddsdh.sl_outer), 1)
+								   end) as sl_kien,
+								   sp.trongluong as trong_luong,
+								   sp.trongluong * ddsdh.sl_dathang as net,
+								   N'' as gross,
+								   dsdh.mota as phukien,
+								   dsdh.diachigiaohang as diadiemgiaohang,
+								   dsdh.huongdanlamhang AS hdlh,
+								   dsdh.huongdanlamhangchung AS hdlhchung,
+								   dsdh.nguoi_dathang as nvlap,
+								   dsdh.nguoi_phutrach as nvkehoach
+							FROM c_danhsachdathang dsdh WITH (nolock)
+							LEFT JOIN md_doitackinhdoanh dtkd WITH (nolock) ON dtkd.ma_dtkd = dsdh.khachhang
+							LEFT JOIN c_dongdsdh ddsdh WITH (nolock) ON dsdh.c_danhsachdathang_id = ddsdh.c_danhsachdathang_id
+							LEFT JOIN md_sanpham sp WITH (nolock) ON sp.md_sanpham_id = ddsdh.md_sanpham_id and sp.anco_check = '1'
 							LEFT JOIN md_donvitinhsanpham dvt WITH (nolock) ON sp.md_donvitinhsanpham_id = dvt.md_donvitinhsanpham_id
 							where 1=1
 								AND dsdh.c_danhsachdathang_id = N'{0}' ORDER BY sp.ma_sanpham asc", c_danhsachdathang_id);
