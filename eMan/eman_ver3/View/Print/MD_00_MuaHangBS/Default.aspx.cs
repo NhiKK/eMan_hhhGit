@@ -67,6 +67,7 @@ public partial class PrintControllers_MD_00_MuaHangBS_Default : System.Web.UI.Pa
 		
 		string sql = string.Format(@"
 		select getdate() as ngay
+        , dmh.ngaytao as ngaytao
 		, dtkd.ten_dtkd as doitac, dtkd.tel as dienthoai, dtkd.fax as fax, dtkd.daidien as nguoilienhe
 		, sp.ma_sanpham as ma, sp.mota_tiengviet as ten, cdmh.mota as quycach , dvt.ten_dvt as dvt
 		, cdmh.sl_dadat as SL, cdmh.dongiamua as dongia,cdmh.thanhtien as thanhtien
@@ -179,7 +180,8 @@ public class donMuaVatTu : DevExpress.XtraReports.UI.XtraReport
     private XRLabel xrLabel35;
     private XRLabel xrLabel36;
     private XRLabel hdlh_chung;
-
+    private XRLabel xrLabel37;
+    private XRLabel ngayTao;
     /// <summary>
     /// Required designer variable.
     /// </summary>
@@ -295,6 +297,8 @@ public class donMuaVatTu : DevExpress.XtraReports.UI.XtraReport
         this.xrLabel24 = new DevExpress.XtraReports.UI.XRLabel();
         this.xrLabel23 = new DevExpress.XtraReports.UI.XRLabel();
         this.xrLabel11 = new DevExpress.XtraReports.UI.XRLabel();
+        this.xrLabel37 = new DevExpress.XtraReports.UI.XRLabel();
+        this.ngayTao = new DevExpress.XtraReports.UI.XRLabel();
         ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
         ((System.ComponentModel.ISupportInitialize)(this.xrTable2)).BeginInit();
         ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
@@ -463,7 +467,9 @@ public class donMuaVatTu : DevExpress.XtraReports.UI.XtraReport
             this.xrLabel10,
             this.xrLabel9,
             this.xrLabel7,
-            this.xrLabel2});
+            this.xrLabel2,
+            this.xrLabel37,
+            this.ngayTao});
         this.ReportHeader.HeightF = 241.1197F;
         this.ReportHeader.Name = "ReportHeader";
         // 
@@ -562,7 +568,7 @@ public class donMuaVatTu : DevExpress.XtraReports.UI.XtraReport
         this.xrLabel3.SizeF = new System.Drawing.SizeF(71.4303F, 25.00002F);
         this.xrLabel3.StylePriority.UseFont = false;
         this.xrLabel3.StylePriority.UseTextAlignment = false;
-        this.xrLabel3.Text = "Ngày:";
+        this.xrLabel3.Text = "Ngày in:";
         this.xrLabel3.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
         // 
         // ngay
@@ -577,6 +583,31 @@ public class donMuaVatTu : DevExpress.XtraReports.UI.XtraReport
         this.ngay.StylePriority.UseFont = false;
         this.ngay.StylePriority.UseTextAlignment = false;
         this.ngay.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+        // 
+        // xrLabel37
+        // 
+        this.xrLabel37.Font = new System.Drawing.Font("Arial", 10F);
+        this.xrLabel37.LocationFloat = new DevExpress.Utils.PointFloat(878.4141F, 165.9136F);
+        this.xrLabel37.Name = "xrLabel37";
+        this.xrLabel37.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+        this.xrLabel37.SizeF = new System.Drawing.SizeF(71.4303F, 25.00002F);
+        this.xrLabel37.StylePriority.UseFont = false;
+        this.xrLabel37.StylePriority.UseTextAlignment = false;
+        this.xrLabel37.Text = "Ngày tạo:";
+        this.xrLabel37.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
+        // 
+        // ngayTao
+        // 
+        this.ngayTao.DataBindings.AddRange(new DevExpress.XtraReports.UI.XRBinding[] {
+            new DevExpress.XtraReports.UI.XRBinding("Text", null, "ngaytao", "{0:dd/MM/yyyy}")});
+        this.ngayTao.Font = new System.Drawing.Font("Arial", 10F);
+        this.ngayTao.LocationFloat = new DevExpress.Utils.PointFloat(949.8452F, 165.9136F);
+        this.ngayTao.Name = "ngaytao";
+        this.ngayTao.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
+        this.ngayTao.SizeF = new System.Drawing.SizeF(165.1548F, 25.00002F);
+        this.ngayTao.StylePriority.UseFont = false;
+        this.ngayTao.StylePriority.UseTextAlignment = false;
+        this.ngayTao.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
         // 
         // xrLabel17
         // 
